@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GigMalawi — Work. Hire. Grow.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THEME VARIABLES
+   ============================================================ */
+[data-theme="light"] {
+  --green:#1B6E3A; --green-l:#E8F5EE; --green-m:#2E8B57; --green-d:#0f3d24;
+  --blue:#185FA5;  --blue-l:#E6F1FB;  --blue-d:#0C447C;
+  --amber:#854F0B; --amber-l:#FAEEDA;
+  --red:#C0392B;   --red-l:#FDECEA;
+  --purple-l:#F5F3FF; --purple:#7C3AED;
+  --text:#1A1A2E;  --text2:#4B5563; --muted:#6B7280;
+  --border:#E5E7EB; --border2:#D1D5DB;
+  --bg:#F3F4F6; --card:#FFFFFF; --surf:#F9FAFB; --surf2:#F3F4F6;
+  --nav-bg:#FFFFFF; --nav-border:#E5E7EB;
+  --input-bg:#FFFFFF; --input-border:#D1D5DB;
+  --modal-bg:#FFFFFF;
+  --footer-bg:#111827; --footer-text:#F9FAFB; --footer-muted:#9CA3AF; --footer-border:#1F2937;
+  --shadow:0 1px 8px rgba(0,0,0,0.07); --shadow-md:0 4px 20px rgba(0,0,0,0.09);
+  --toggle-bg:#E5E7EB; --toggle-knob:#FFFFFF;
+}
+[data-theme="dark"] {
+  --green:#34D399; --green-l:#064E2B; --green-m:#10B981; --green-d:#A7F3D0;
+  --blue:#60A5FA;  --blue-l:#1E3A5F;  --blue-d:#BFDBFE;
+  --amber:#FBBF24; --amber-l:#451A03;
+  --red:#F87171;   --red-l:#450A0A;
+  --purple-l:#2E1065; --purple:#C4B5FD;
+  --text:#F9FAFB;  --text2:#D1D5DB; --muted:#9CA3AF;
+  --border:#374151; --border2:#4B5563;
+  --bg:#111827; --card:#1F2937; --surf:#1A2535; --surf2:#374151;
+  --nav-bg:#1F2937; --nav-border:#374151;
+  --input-bg:#1F2937; --input-border:#4B5563;
+  --modal-bg:#1F2937;
+  --footer-bg:#0B1120; --footer-text:#F9FAFB; --footer-muted:#6B7280; --footer-border:#1F2937;
+  --shadow:0 1px 8px rgba(0,0,0,0.4); --shadow-md:0 4px 20px rgba(0,0,0,0.5);
+  --toggle-bg:#374151; --toggle-knob:#F9FAFB;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg); color:var(--text);
+  min-height:100vh; font-size:15px; line-height:1.55;
+  transition:background .25s,color .25s;
+}
+h1,h2,h3,h4,.sora{font-family:'Sora',sans-serif}
+
+/* ============================================================
+   DARK MODE TOGGLE
+   ============================================================ */
+.theme-toggle{
+  position:relative; width:46px; height:26px; cursor:pointer;
+  background:var(--toggle-bg); border-radius:13px;
+  border:1.5px solid var(--border2);
+  transition:background .25s; flex-shrink:0;
+  display:flex; align-items:center; padding:2px 3px;
+}
+.theme-toggle::after{
+  content:''; width:18px; height:18px;
+  background:var(--toggle-knob); border-radius:50%;
+  transition:transform .25s; position:absolute; left:3px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+[data-theme="dark"] .theme-toggle::after{transform:translateX(20px)}
+.theme-toggle-icon{
+  font-size:.75rem; position:absolute;
+  right:6px; transition:opacity .2s; pointer-events:none;
+}
+[data-theme="dark"] .theme-toggle-icon{left:6px;right:auto}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav{
+  background:var(--nav-bg); border-bottom:1px solid var(--nav-border);
+  position:sticky; top:0; z-index:100; padding:0 1.5rem;
+  transition:background .25s, border-color .25s;
+}
+.nav-inner{
+  max-width:1100px; margin:auto;
+  display:flex; align-items:center; justify-content:space-between;
+  height:64px; gap:1rem;
+}
+.logo{
+  font-family:'Sora',sans-serif; font-size:1.3rem; font-weight:800;
+  color:var(--green); display:flex; align-items:center; gap:8px;
+  cursor:pointer; text-decoration:none; user-select:none; flex-shrink:0;
+}
+.logo-badge{
+  background:var(--green); color:#fff;
+  border-radius:7px; padding:3px 9px; font-size:.78rem; font-weight:700;
+}
+[data-theme="dark"] .logo-badge{color:#111827}
+.nav-links{display:none;gap:2px}
+.nav-links.visible{display:flex}
+.nav-link{
+  padding:7px 13px; border-radius:8px; border:none; background:none;
+  cursor:pointer; font-family:'Sora',sans-serif; font-size:.82rem; font-weight:500;
+  color:var(--muted); transition:all .15s;
+}
+.nav-link.active{background:var(--green-l);color:var(--green)}
+.nav-link:hover:not(.active){background:var(--surf);color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-user{font-size:.82rem;color:var(--muted);font-weight:500;white-space:nowrap}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  padding:9px 18px; border-radius:8px;
+  font-family:'Sora',sans-serif; font-size:.83rem; font-weight:600;
+  cursor:pointer; border:none; transition:all .15s; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-m)}
+[data-theme="dark"] .btn-primary{color:#111827}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+[data-theme="dark"] .btn-blue{color:#111827}
+.btn-outline{background:none;border:1.5px solid var(--border2);color:var(--text)}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.btn-outline-blue{background:none;border:1.5px solid var(--blue);color:var(--blue)}
+.btn-outline-blue:hover{background:var(--blue-l)}
+.btn-ghost{background:none;border:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;font-size:.82rem;padding:8px 12px;border-radius:8px}
+.btn-ghost:hover{background:var(--surf);color:var(--text)}
+.btn-sm{padding:6px 13px;font-size:.78rem}
+.btn-lg{padding:12px 24px;font-size:.9rem}
+.btn-full{width:100%;justify-content:center}
+.btn-danger{background:var(--red-l);color:var(--red);border:1px solid var(--red)}
+.btn-danger:hover{opacity:.85}
+.btn-amber{background:var(--amber-l);color:var(--amber);border:1px solid var(--amber)}
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+.page{display:none;max-width:1100px;margin:auto;padding:2rem 1.5rem}
+.page.active{display:block}
+
+/* ============================================================
+   LANDING — HERO
+   ============================================================ */
+.hero{
+  background:linear-gradient(135deg,#0f3d24 0%,#1B6E3A 55%,#2E8B57 100%);
+  border-radius:18px; padding:3.5rem 3rem; color:#fff;
+  margin-bottom:2rem; position:relative; overflow:hidden;
+}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;background:rgba(255,255,255,0.04);border-radius:50%}
+.hero::after{content:'';position:absolute;left:40%;bottom:-60px;width:200px;height:200px;background:rgba(255,255,255,0.03);border-radius:50%}
+.hero h1{font-size:2.5rem;font-weight:800;margin-bottom:.75rem;line-height:1.15}
+.hero h1 em{font-style:normal;color:#7FFFD4}
+.hero p{font-size:1rem;opacity:.82;max-width:500px;margin-bottom:2rem;line-height:1.65}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem}
+.hero-btn-white{background:#fff;color:var(--green-d);font-weight:700}
+.hero-btn-white:hover{background:#f0fff8}
+.hero-btn-outline{background:rgba(255,255,255,0.12);color:#fff;border:1.5px solid rgba(255,255,255,0.3)}
+.hero-btn-outline:hover{background:rgba(255,255,255,0.2)}
+.hero-stats{display:flex;gap:2.5rem}
+.hstat strong{display:block;font-size:1.6rem;font-weight:700;font-family:'Sora',sans-serif}
+.hstat small{font-size:.78rem;opacity:.7}
+
+.account-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:680px;margin:0 auto 2rem}
+.atc{
+  background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+  padding:1.75rem;cursor:pointer;transition:all .2s;
+}
+.atc:hover{border-color:var(--green);box-shadow:var(--shadow-md)}
+.atc.biz:hover{border-color:var(--blue)}
+.atc .icon{font-size:2rem;margin-bottom:.75rem;display:block}
+.atc h3{font-size:1rem;font-weight:700;margin-bottom:.4rem;font-family:'Sora',sans-serif}
+.atc p{font-size:.83rem;color:var(--muted);line-height:1.55;margin-bottom:1rem}
+
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.how-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.how-num{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.9rem;
+}
+.how-num.b{background:var(--blue)}
+[data-theme="dark"] .how-num{color:#111827}
+.how-card h3{font-size:.9rem;font-weight:700;margin-bottom:.4rem;font-family:'Sora',sans-serif}
+.how-card p{font-size:.82rem;color:var(--muted);line-height:1.55}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+.auth-wrap{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+.auth-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  width:100%;max-width:500px;padding:2.5rem;box-shadow:var(--shadow-md);
+}
+.auth-logo{text-align:center;margin-bottom:1.75rem}
+.auth-title{font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:.35rem;font-family:'Sora',sans-serif}
+.auth-sub{font-size:.875rem;color:var(--muted);text-align:center;margin-bottom:1.75rem}
+.auth-switch{text-align:center;font-size:.83rem;color:var(--muted);margin-top:1.25rem}
+.auth-switch a{color:var(--green);cursor:pointer;font-weight:600}
+.auth-switch a:hover{text-decoration:underline}
+
+.step-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:1.75rem}
+.step-dot{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;font-family:'Sora',sans-serif;
+  border:2px solid var(--border);color:var(--muted);background:var(--card);transition:all .2s;
+}
+.step-dot.active{background:var(--green);border-color:var(--green);color:#fff}
+.step-dot.done{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.step-dot.active.biz,.step-dot.done.biz~.step-dot.active{background:var(--blue);border-color:var(--blue)}
+.step-dot.done.biz{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+.step-line{flex:1;max-width:50px;height:2px;background:var(--border);border-radius:2px;transition:background .2s}
+.step-line.done{background:var(--green)}
+.step-line.done.biz{background:var(--blue)}
+
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.type-card{border:2px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:all .2s;text-align:center;background:var(--card)}
+.type-card.sel{border-color:var(--green);background:var(--green-l)}
+.type-card.sel.biz{border-color:var(--blue);background:var(--blue-l)}
+.type-card .ti{font-size:1.9rem;margin-bottom:.5rem;display:block}
+.type-card .tl{font-weight:700;font-size:.9rem;display:block;margin-bottom:.25rem;font-family:'Sora',sans-serif}
+.type-card .td{font-size:.75rem;color:var(--muted);line-height:1.4}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:1rem}
+.fg label{font-size:.8rem;font-weight:600;color:var(--text)}
+.fi{
+  padding:10px 13px;border:1.5px solid var(--input-border);border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:.875rem;outline:none;
+  background:var(--input-bg);color:var(--text);transition:border .2s,background .25s;width:100%;
+}
+.fi:focus{border-color:var(--green)}
+.fi.blue:focus{border-color:var(--blue)}
+textarea.fi{resize:vertical;min-height:85px}
+select.fi{cursor:pointer}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-hint{font-size:.75rem;color:var(--muted);margin-top:2px}
+.form-notice{
+  background:var(--amber-l);border:1px solid var(--amber);border-radius:8px;
+  padding:.875rem;font-size:.82rem;color:var(--amber);line-height:1.55;margin-top:1rem;
+}
+
+/* SKILL BUILDER */
+.skill-row{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surf);border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;margin-bottom:7px;
+}
+.skill-name{flex:1;font-size:.85rem;font-weight:500}
+.lvl-btns{display:flex;gap:4px}
+.lvl-btn{
+  width:26px;height:26px;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;
+  font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);background:var(--card);transition:all .15s;font-family:'Sora',sans-serif;
+}
+.lvl-btn.beg{background:var(--amber-l);border-color:var(--amber);color:var(--amber)}
+.lvl-btn.int{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+.lvl-btn.exp{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.skill-rm{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:2px 6px;border-radius:4px;line-height:1}
+.skill-rm:hover{color:var(--red);background:var(--red-l)}
+.add-row{display:flex;gap:8px;align-items:flex-end}
+.qual-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surf);border:1px solid var(--border2);
+  border-radius:20px;padding:4px 10px;font-size:.78rem;margin:3px;
+}
+.qual-chip button{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.9rem;line-height:1}
+.qual-chip button:hover{color:var(--red)}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.search-bar{
+  background:var(--card);border-radius:12px;padding:1.25rem;
+  box-shadow:var(--shadow);margin-bottom:1.75rem;border:1px solid var(--border);
+}
+.srow{display:grid;grid-template-columns:1fr 155px 145px auto;gap:10px;align-items:center}
+
+/* ============================================================
+   SECTION HEADER & CARDS
+   ============================================================ */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem}
+.sec-hd h2{font-size:1.1rem;font-weight:700;font-family:'Sora',sans-serif}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.1rem}
+
+.job-card,.worker-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:1.25rem;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;
+}
+.job-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 20px rgba(24,95,165,0.12)}
+.worker-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 6px 20px rgba(27,110,58,0.12)}
+
+.av{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.87rem;font-family:'Sora',sans-serif;flex-shrink:0;
+}
+.av-g{background:var(--green-l);color:var(--green)}
+.av-b{background:var(--blue-l);color:var(--blue)}
+.av-a{background:var(--amber-l);color:var(--amber)}
+.av-p{background:var(--purple-l);color:var(--purple)}
+.av-r{background:var(--red-l);color:var(--red)}
+
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:600}
+.pill-g{background:var(--green-l);color:var(--green)}
+.pill-b{background:var(--blue-l);color:var(--blue)}
+.pill-a{background:var(--amber-l);color:var(--amber)}
+.pill-gr{background:var(--surf2);color:var(--muted)}
+.pill-r{background:var(--red-l);color:var(--red)}
+
+.stars{color:#F59E0B;font-size:.82rem;display:flex;align-items:center;gap:3px}
+.stars span{color:var(--muted);font-size:.75rem}
+.price{font-size:1rem;font-weight:700;color:var(--green);font-family:'Sora',sans-serif}
+.price.b{color:var(--blue)}
+.price small{font-size:.72rem;font-weight:400;color:var(--muted)}
+
+.sk-badge{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;background:var(--surf);padding:3px 8px;border-radius:20px;border:1px solid var(--border)}
+.sl-beg{background:var(--amber-l);color:var(--amber);font-size:.66rem;padding:2px 6px;border-radius:20px;font-weight:700}
+.sl-int{background:var(--blue-l);color:var(--blue);font-size:.66rem;padding:2px 6px;border-radius:20px;font-weight:700}
+.sl-exp{background:var(--green-l);color:var(--green);font-size:.66rem;padding:2px 6px;border-radius:20px;font-weight:700}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:200;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--modal-bg);border-radius:18px;width:100%;max-width:580px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.modal-head{padding:1.5rem 1.5rem 0;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.modal-body{padding:1.25rem 1.5rem 1.75rem}
+.close-x{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--muted);padding:4px 8px;border-radius:6px;line-height:1;flex-shrink:0}
+.close-x:hover{background:var(--surf);color:var(--text)}
+.divider{border:none;border-top:1px solid var(--border);margin:1rem 0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0}
+.istat{background:var(--surf);border-radius:8px;padding:.875rem;text-align:center;border:1px solid var(--border)}
+.istat strong{display:block;font-size:1.1rem;font-weight:700;font-family:'Sora',sans-serif}
+.istat small{font-size:.72rem;color:var(--muted)}
+.sec-label{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.875rem 0 .4rem}
+
+/* CONTACT OPTIONS */
+.contact-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:.5rem}
+.contact-opt{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:.875rem .5rem;border-radius:10px;border:1.5px solid var(--border);
+  cursor:pointer;transition:all .2s;background:var(--card);font-family:'Sora',sans-serif;
+  font-size:.78rem;font-weight:600;color:var(--text);text-decoration:none;
+}
+.contact-opt.wa{border-color:#25D366;color:#25D366;background:rgba(37,211,102,0.06)}
+.contact-opt.wa:hover{background:rgba(37,211,102,0.12)}
+.contact-opt.phone{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+.contact-opt.phone:hover{opacity:.85}
+.contact-opt.email{border-color:var(--amber);color:var(--amber);background:var(--amber-l)}
+.contact-opt.email:hover{opacity:.85}
+.contact-opt .co-icon{font-size:1.4rem}
+
+.review-item{background:var(--surf);border-radius:8px;padding:.875rem;margin-bottom:.75rem;border:1px solid var(--border)}
+.review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.review-author{font-weight:600;font-size:.85rem}
+.review-text{font-size:.83rem;color:var(--muted);line-height:1.5}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash-banner{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:1.75rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1.25rem;flex-wrap:wrap;
+}
+.dash-av{
+  width:64px;height:64px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1.3rem;font-family:'Sora',sans-serif;flex-shrink:0;
+}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.dstat{background:var(--surf);border-radius:8px;padding:1rem 1.1rem;border:1px solid var(--border)}
+.dstat strong{display:block;font-size:1.2rem;font-weight:700;font-family:'Sora',sans-serif}
+.dstat small{font-size:.72rem;color:var(--muted)}
+.job-row{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;
+  margin-bottom:.75rem;cursor:pointer;transition:border .2s;
+}
+.job-row:hover{border-color:var(--blue)}
+.sb{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.sb-open{background:var(--green-l);color:var(--green)}
+.sb-closed{background:var(--surf2);color:var(--muted)}
+
+.profile-tabs{display:flex;gap:2px;margin-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.ptab{
+  padding:10px 16px;border:none;background:none;cursor:pointer;
+  font-family:'Sora',sans-serif;font-size:.85rem;font-weight:500;color:var(--muted);
+  border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:all .2s;
+}
+.ptab.active{color:var(--green);border-bottom-color:var(--green)}
+.ptab.active.b{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+.empty-state{
+  text-align:center;padding:3rem 1rem;color:var(--muted);
+  background:var(--surf);border-radius:14px;border:1px dashed var(--border2);
+}
+.empty-icon{font-size:2.5rem;margin-bottom:.75rem;display:block}
+
+/* EDIT PROFILE SECTION */
+.edit-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.edit-card h3{font-size:.95rem;font-weight:700;margin-bottom:1rem;font-family:'Sora',sans-serif;display:flex;align-items:center;gap:8px}
+
+/* ============================================================
+   SKILL DETAIL ROW
+   ============================================================ */
+.skill-detail-row{
+  display:flex;align-items:center;gap:10px;background:var(--surf);
+  border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:7px;
+}
+
+/* ============================================================
+   POST JOB
+   ============================================================ */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-grid .fg{margin-bottom:0}
+.span2{grid-column:1/-1}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  background:var(--footer-bg);color:var(--footer-text);
+  margin-top:4rem;padding:4rem 1.5rem 2rem;
+  transition:background .25s;
+}
+.footer-inner{max-width:1100px;margin:auto}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-logo{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:800;color:var(--green);display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.footer-logo-badge{background:var(--green);color:#111827;border-radius:7px;padding:3px 9px;font-size:.78rem;font-weight:700}
+.footer-tagline{font-size:.875rem;color:var(--footer-muted);line-height:1.65;margin-bottom:1.25rem}
+.footer-mission{font-size:.83rem;color:var(--footer-muted);line-height:1.7}
+.footer-col h4{font-family:'Sora',sans-serif;font-size:.85rem;font-weight:700;color:var(--footer-text);margin-bottom:1rem;letter-spacing:.02em}
+.footer-link{display:block;font-size:.83rem;color:var(--footer-muted);text-decoration:none;margin-bottom:.6rem;transition:color .15s;cursor:pointer}
+.footer-link:hover{color:var(--green)}
+.footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:.875rem}
+.footer-contact-icon{
+  width:30px;height:30px;background:rgba(27,110,58,0.2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;
+}
+.footer-contact-label{font-size:.72rem;color:var(--footer-muted);margin-bottom:2px}
+.footer-contact-value{font-size:.83rem;color:var(--footer-text);font-weight:500}
+.footer-divider{border:none;border-top:1px solid var(--footer-border);margin:0 0 2rem}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.78rem;color:var(--footer-muted)}
+.footer-fee-badge{
+  background:rgba(27,110,58,0.15);border:1px solid rgba(27,110,58,0.3);
+  border-radius:8px;padding:.5rem 1rem;font-size:.78rem;color:var(--green);font-weight:600;
+}
+.footer-payment{margin-top:1.25rem}
+.footer-payment h5{font-size:.78rem;font-weight:700;color:var(--footer-text);margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.05em}
+.payment-methods{display:flex;flex-wrap:wrap;gap:6px}
+.pay-badge{
+  font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:20px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  color:var(--footer-muted);
+}
+.social-links{display:flex;gap:8px;margin-top:1.25rem}
+.social-link{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--footer-muted);font-size:.85rem;cursor:pointer;transition:all .2s;
+  text-decoration:none;
+}
+.social-link:hover{background:var(--green);color:#111827;border-color:var(--green)}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  display:none;position:fixed;bottom:1.75rem;right:1.75rem;
+  background:var(--green);color:#fff;padding:.9rem 1.4rem;
+  border-radius:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.875rem;
+  z-index:999;box-shadow:0 8px 24px rgba(27,110,58,.3);
+}
+[data-theme="dark"] .toast{color:#111827}
+.toast.show{display:block;animation:slideUp .3s ease}
+.toast.err{background:var(--red);box-shadow:0 8px 24px rgba(192,57,43,.3)}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:760px){
+  .srow,.frow,.form-grid,.footer-grid{grid-template-columns:1fr}
+  .span2{grid-column:1}
+  .hero{padding:2rem 1.25rem}.hero h1{font-size:1.7rem}
+  .hero-stats{gap:1.25rem}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .account-type-grid{grid-template-columns:1fr}
+  .dash-banner{flex-direction:column}
+  .nav-links.visible{display:none}
+  .contact-options{grid-template-columns:1fr}
+  .footer-grid{gap:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goHome()">
+      <span class="logo-badge">GM</span>GigMalawi
+    </div>
+    <div class="nav-links" id="nav-links">
+      <button class="nav-link" id="nl-browse"  onclick="showPage('browse')">Browse Jobs</button>
+      <button class="nav-link" id="nl-workers" onclick="showPage('workers')">Find Workers</button>
+      <button class="nav-link" id="nl-dash"    onclick="showPage('dash')">Dashboard</button>
+    </div>
+    <div class="nav-right" id="nav-right">
+      <div class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+        <span class="theme-toggle-icon">🌙</span>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="showAuth('login')">Log in</button>
+      <button class="btn btn-primary btn-sm" onclick="showAuth('register')">Sign up</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     LANDING
+     ============================================================ -->
+<div class="page active" id="page-landing">
+  <div class="hero">
+    <h1>Work. Hire. <em>Grow.</em><br>Across Malawi.</h1>
+    <p>GigMalawi connects skilled Malawians with businesses ready to hire. Post jobs, showcase your skills, and get paid — all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn btn-lg hero-btn-white" onclick="showAuth('register','worker')">Find Work</button>
+      <button class="btn btn-lg hero-btn-outline" onclick="showAuth('register','business')">Post a Job</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><strong>240+</strong><small>Active listings</small></div>
+      <div class="hstat"><strong>180+</strong><small>Workers</small></div>
+      <div class="hstat"><strong>60+</strong><small>Businesses</small></div>
+    </div>
+  </div>
+  <div class="account-type-grid">
+    <div class="atc" onclick="showAuth('register','worker')">
+      <span class="icon">👷</span>
+      <h3>I'm looking for work</h3>
+      <p>Create a worker profile, list your skills and qualifications, and get hired by businesses across Malawi.</p>
+      <span class="pill pill-g">Worker account →</span>
+    </div>
+    <div class="atc biz" onclick="showAuth('register','business')">
+      <span class="icon">🏢</span>
+      <h3>I need to hire</h3>
+      <p>Register your business, post job listings, and browse verified worker profiles with skill ratings.</p>
+      <span class="pill pill-b">Business account →</span>
+    </div>
+  </div>
+  <div>
+    <h2 style="font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:1.25rem">How GigMalawi Works</h2>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">1</div><h3>Create your account</h3><p>Sign up as a worker or business. Workers list skills and qualifications; businesses add company details.</p></div>
+      <div class="how-card"><div class="how-num b">2</div><h3>Post or browse</h3><p>Businesses post job listings. Workers browse open roles. Businesses browse worker profiles.</p></div>
+      <div class="how-card"><div class="how-num">3</div><h3>Connect directly</h3><p>Reach out via WhatsApp, phone call, or email. Agree on scope and price before starting.</p></div>
+      <div class="how-card"><div class="how-num b">4</div><h3>Get paid & grow</h3><p>Complete the work, get paid. Leave reviews to build your reputation and earn more.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     AUTH
+     ============================================================ -->
+<div class="page" id="page-auth">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo" style="justify-content:center;cursor:default">
+          <span class="logo-badge">GM</span>GigMalawi
+        </div>
+      </div>
+      <div id="auth-inner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BROWSE JOBS
+     ============================================================ -->
+<div class="page" id="page-browse">
+  <div class="search-bar">
+    <div class="srow">
+      <input class="fi" id="bq" type="text" placeholder="Search jobs e.g. plumber, designer..." oninput="filterJobs()">
+      <select class="fi" id="bc" onchange="filterJobs()">
+        <option value="">All Categories</option>
+        <option>Tech</option><option>Design</option><option>Repair</option>
+        <option>Cleaning</option><option>Transport</option><option>Teaching</option><option>Business</option>
+      </select>
+      <select class="fi" id="bl" onchange="filterJobs()">
+        <option value="">All Locations</option>
+        <option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option>
+        <option>Zomba</option><option>Mangochi</option><option>Remote</option>
+      </select>
+      <button class="btn btn-blue" onclick="filterJobs()">Search</button>
+    </div>
+  </div>
+  <div class="sec-hd">
+    <h2>Open Job Listings <span class="pill pill-b" id="job-count">0</span></h2>
+    <select class="fi" style="width:170px;padding:7px 12px;font-size:.8rem" onchange="sortJobs(this.value)">
+      <option value="">Newest first</option>
+      <option value="pay-high">Pay: High to Low</option>
+      <option value="pay-low">Pay: Low to High</option>
+      <option value="apps">Most applicants</option>
+    </select>
+  </div>
+  <div class="cards-grid" id="jobs-grid"></div>
+</div>
+
+<!-- ============================================================
+     FIND WORKERS
+     ============================================================ -->
+<div class="page" id="page-workers">
+  <div class="search-bar">
+    <div class="srow">
+      <input class="fi" id="wq" type="text" placeholder="Search workers e.g. accountant, electrician..." oninput="filterWorkers()">
+      <select class="fi" id="wc" onchange="filterWorkers()">
+        <option value="">All Categories</option>
+        <option>Tech</option><option>Design</option><option>Repair</option>
+        <option>Cleaning</option><option>Transport</option><option>Teaching</option><option>Business</option>
+      </select>
+      <select class="fi" id="wl" onchange="filterWorkers()">
+        <option value="">All Locations</option>
+        <option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option>
+        <option>Zomba</option><option>Remote</option>
+      </select>
+      <button class="btn btn-primary" onclick="filterWorkers()">Search</button>
+    </div>
+  </div>
+  <div class="sec-hd">
+    <h2>Worker Profiles <span class="pill pill-g" id="worker-count">0</span></h2>
+    <select class="fi" style="width:170px;padding:7px 12px;font-size:.8rem" onchange="sortWorkers(this.value)">
+      <option value="">Featured</option>
+      <option value="rating">Highest Rated</option>
+      <option value="jobs">Most Jobs Done</option>
+      <option value="rate-low">Rate: Low to High</option>
+    </select>
+  </div>
+  <div class="cards-grid" id="workers-grid"></div>
+</div>
+
+<!-- ============================================================
+     DASHBOARD
+     ============================================================ -->
+<div class="page" id="page-dash"></div>
+
+<!-- ============================================================
+     MODAL
+     ============================================================ -->
+<div class="overlay" id="overlay" onclick="handleOverlay(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-head" id="modal-head"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <!-- Brand column -->
+      <div>
+        <div class="footer-logo">
+          <span class="footer-logo-badge">GM</span>GigMalawi
+        </div>
+        <p class="footer-tagline">Quick gigs. Fast money. Real opportunities.</p>
+        <p class="footer-mission">
+          GigMalawi is a Malawian-built platform connecting skilled workers with businesses across the country.
+          Our mission is to reduce unemployment in Malawi by making it easier for talented individuals to find
+          work and for businesses to find reliable, qualified help — quickly and affordably.
+        </p>
+        <div class="social-links">
+          <a class="social-link" title="Facebook">f</a>
+          <a class="social-link" title="WhatsApp">W</a>
+          <a class="social-link" title="Instagram">ig</a>
+          <a class="social-link" title="Twitter / X">𝕏</a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4>Platform</h4>
+        <span class="footer-link" onclick="showAuth('register','worker')">Find Work</span>
+        <span class="footer-link" onclick="showAuth('register','business')">Hire Talent</span>
+        <span class="footer-link" onclick="showPage('browse')">Browse Jobs</span>
+        <span class="footer-link" onclick="showPage('workers')">Worker Profiles</span>
+        <span class="footer-link" onclick="showAuth('login')">Log in</span>
+        <span class="footer-link" onclick="showAuth('register')">Sign up Free</span>
+      </div>
+
+      <!-- Platform fee & payments -->
+      <div>
+        <h4>Platform Fee</h4>
+        <p style="font-size:.83rem;color:var(--footer-muted);line-height:1.65;margin-bottom:.75rem">
+          GigMalawi charges a <strong style="color:var(--green)">10% service fee</strong> on every completed job, paid by the business.
+          Workers receive 100% of the agreed rate.
+        </p>
+        <p style="font-size:.78rem;color:var(--footer-muted);line-height:1.6;margin-bottom:1rem">
+          Example: Business pays MWK 120,000 → Worker gets MWK 120,000 · GigMalawi receives MWK 12,000.
+        </p>
+        <div class="footer-payment">
+          <h5>Platform payments accepted via</h5>
+          <div class="payment-methods">
+            <span class="pay-badge">📱 Airtel Money</span>
+            <span class="pay-badge">📱 Mpamba</span>
+            <span class="pay-badge">🏦 Standard Bank</span>
+            <span class="pay-badge">🏦 National Bank</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4>Contact GigMalawi</h4>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">📞</div>
+          <div>
+            <div class="footer-contact-label">Phone / WhatsApp</div>
+            <div class="footer-contact-value">+265 9XX XXX XXX</div>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">✉️</div>
+          <div>
+            <div class="footer-contact-label">Email</div>
+            <div class="footer-contact-value">hello@gigmalawi.mw</div>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">📍</div>
+          <div>
+            <div class="footer-contact-label">Location</div>
+            <div class="footer-contact-value">Blantyre, Malawi</div>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">🕐</div>
+          <div>
+            <div class="footer-contact-label">Support hours</div>
+            <div class="footer-contact-value">Mon–Fri, 8am – 5pm</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p>© 2026 GigMalawi. Built in Malawi, for Malawi. All rights reserved.</p>
+      <div class="footer-fee-badge">10% platform fee on all completed jobs</div>
+      <p style="font-size:.75rem">Connecting Malawians to opportunity since 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ───────── SKILLS CATALOGUE ───────── */
+const SKILLS_BY_CAT = {
+  Tech:['JavaScript','Python','HTML & CSS','WordPress','Networking','Hardware repair','Data entry','Excel / Spreadsheets','SQL / Databases','Android development'],
+  Design:['Logo design','Photoshop','Illustrator','Canva','Photography','Video editing','UI / UX Design','Motion graphics'],
+  Repair:['Plumbing','Electrical wiring','AC servicing','Welding','Carpentry','Painting','Tiling','General maintenance'],
+  Cleaning:['Deep cleaning','Carpet & upholstery','Office cleaning','Post-construction cleaning','Laundry & ironing'],
+  Transport:['Driving','Package delivery','Logistics & warehousing','Forklift operation','Heavy vehicle driving'],
+  Teaching:['Maths','English','Science','Computer studies','Early childhood education','Music','Business studies'],
+  Business:['Bookkeeping','Tax returns','Payroll','Marketing','Customer service','HR management','Project management']
+};
+
+/* ───────── SAMPLE DATA ───────── */
+const SAMPLE_JOBS = [
+  {id:1,biz:'Sunrise Tech Ltd',bizInit:'ST',bizWa:'265991000001',bizEmail:'jobs@sunrisetech.mw',bizPhone:'+265 991 000 001',cat:'Tech',title:'Junior Web Developer',desc:'Build and maintain our company website and internal tools. HTML, CSS, JavaScript required. Fresh graduates welcome.',loc:'Blantyre',pay:120000,type:'Full-time',posted:'2 days ago',apps:7,avClass:'av-b'},
+  {id:2,biz:'Green Gardens Estate',bizInit:'GG',bizWa:'265882111222',bizEmail:'hr@greengardens.mw',bizPhone:'+265 882 111 222',cat:'Cleaning',title:'Office Cleaner (Part-time)',desc:'Daily cleaning of 3-floor office building. Morning shift 6am–9am. All equipment and supplies provided.',loc:'Lilongwe',pay:45000,type:'Part-time',posted:'1 day ago',apps:12,avClass:'av-g'},
+  {id:3,biz:'Blantyre Media House',bizInit:'BM',bizWa:'265993222333',bizEmail:'studio@blantyremedia.mw',bizPhone:'+265 993 222 333',cat:'Design',title:'Graphic Designer',desc:'Create social media content, event flyers and marketing posters for our clients. Must be proficient in Canva or Photoshop.',loc:'Blantyre',pay:85000,type:'Contract',posted:'3 days ago',apps:5,avClass:'av-p'},
+  {id:4,biz:'Kachale Electricals',bizInit:'KE',bizWa:'265884333444',bizEmail:'hire@kachaleelectricals.mw',bizPhone:'+265 884 333 444',cat:'Repair',title:'Electrician (Certified)',desc:'Wiring installations, DB board setup and fault finding at residential and commercial sites. ESCOM certificate required.',loc:'Lilongwe',pay:95000,type:'Full-time',posted:'5 days ago',apps:3,avClass:'av-a'},
+  {id:5,biz:'Mzuzu University',bizInit:'MU',bizWa:'265995444555',bizEmail:'hr@mzuniv.ac.mw',bizPhone:'+265 995 444 555',cat:'Teaching',title:'Part-time Maths Tutor',desc:'Tutor undergraduate students in calculus and statistics. Evening sessions twice per week.',loc:'Mzuzu',pay:60000,type:'Part-time',posted:'1 week ago',apps:9,avClass:'av-b'},
+  {id:6,biz:'Sunrise Tech Ltd',bizInit:'ST',bizWa:'265991000001',bizEmail:'jobs@sunrisetech.mw',bizPhone:'+265 991 000 001',cat:'Tech',title:'IT Support Technician',desc:'Handle hardware and software issues, user account management and network troubleshooting on-site.',loc:'Blantyre',pay:70000,type:'Full-time',posted:'4 days ago',apps:6,avClass:'av-b'},
+  {id:7,biz:'Pearl Hospitality Group',bizInit:'PH',bizWa:'265886555666',bizEmail:'jobs@pearlhotel.mw',bizPhone:'+265 886 555 666',cat:'Business',title:'Front Desk Receptionist',desc:'Welcoming guests, managing bookings, handling phone enquiries. Must be presentable and fluent in English.',loc:'Lilongwe',pay:55000,type:'Full-time',posted:'2 days ago',apps:14,avClass:'av-r'},
+  {id:8,biz:'Malawi Freight Co.',bizInit:'MF',bizWa:'265887666777',bizEmail:'dispatch@malawifreight.mw',bizPhone:'+265 887 666 777',cat:'Transport',title:'Delivery Driver (Blantyre)',desc:'Same-day parcel delivery within Blantyre city. Valid driving licence required. Company vehicle and fuel provided.',loc:'Blantyre',pay:65000,type:'Full-time',posted:'3 days ago',apps:8,avClass:'av-g'}
+];
+
+const SAMPLE_WORKERS = [
+  {id:101,name:'Chisomo Phiri',init:'CP',cat:'Repair',title:'Certified Electrician',loc:'Lilongwe',rating:4.8,reviews:9,jobs:34,wa:'265991111222',email:'chisomo@gmail.com',phone:'+265 991 111 222',avClass:'av-g',skills:[{name:'Electrical wiring',level:'Expert'},{name:'Welding',level:'Intermediate'},{name:'AC servicing',level:'Beginner'}],quals:['MSCE','City & Guilds Electrical Certificate'],edu:'Certificate',field:'Electrical Engineering',bio:'5+ years in residential and commercial electrical work. ESCOM certified. Available 7 days a week.',rate_mwk:95000},
+  {id:102,name:'Tamara Msowoya',init:'TM',cat:'Design',title:'Brand & Graphic Designer',loc:'Blantyre',rating:4.9,reviews:22,jobs:61,wa:'265882222333',email:'tamara.designs@gmail.com',phone:'+265 882 222 333',avClass:'av-a',skills:[{name:'Logo design',level:'Expert'},{name:'Illustrator',level:'Expert'},{name:'Canva',level:'Expert'},{name:'Photography',level:'Intermediate'}],quals:['Diploma in Graphic Design','Google UX Certificate'],edu:'Diploma',field:'Graphic Design',bio:'6 years creating brand identities for Malawian SMEs. 3 logo concepts included. Fast turnaround.',rate_mwk:80000},
+  {id:103,name:'Kondwani Mwale',init:'KM',cat:'Tech',title:'Web Developer & IT Support',loc:'Blantyre',rating:4.7,reviews:15,jobs:87,wa:'265993333444',email:'kondwani.dev@gmail.com',phone:'+265 993 333 444',avClass:'av-b',skills:[{name:'JavaScript',level:'Intermediate'},{name:'HTML & CSS',level:'Expert'},{name:'WordPress',level:'Expert'},{name:'Networking',level:'Intermediate'}],quals:['BSc Computer Science','CompTIA A+'],edu:"Bachelor's Degree",field:'Computer Science',bio:'Full-stack developer, 4 years experience. Fast builds for small business websites and e-commerce.',rate_mwk:120000},
+  {id:104,name:'Grace Mkwanda',init:'GM',cat:'Teaching',title:'Private Science & Maths Tutor',loc:'Zomba',rating:5.0,reviews:7,jobs:28,wa:'265888444555',email:'grace.tutor@gmail.com',phone:'+265 888 444 555',avClass:'av-p',skills:[{name:'Maths',level:'Expert'},{name:'Science',level:'Expert'},{name:'English',level:'Intermediate'}],quals:['BSc Education','MSCE Teacher Certificate'],edu:"Bachelor's Degree",field:'Education',bio:'Passionate educator. 100% O-Level pass rate. Available online or in-person in Zomba.',rate_mwk:60000},
+  {id:105,name:'Dalitso Zimba',init:'DZ',cat:'Business',title:'Bookkeeper & Tax Consultant',loc:'Remote',rating:4.9,reviews:8,jobs:22,wa:'265886001112',email:'dalitso.accounts@gmail.com',phone:'+265 886 001 112',avClass:'av-g',skills:[{name:'Bookkeeping',level:'Expert'},{name:'Tax returns',level:'Expert'},{name:'Excel / Spreadsheets',level:'Expert'},{name:'Payroll',level:'Intermediate'}],quals:['ACCA Part II','Diploma in Accounting'],edu:'Diploma',field:'Accounting & Finance',bio:'Helping SMEs stay tax-compliant since 2019. QuickBooks and Sage certified.',rate_mwk:90000},
+  {id:106,name:'Fatsani Jere',init:'FJ',cat:'Design',title:'Events & Commercial Photographer',loc:'Lilongwe',rating:4.8,reviews:26,jobs:73,wa:'265881888999',email:'fatsani.photo@gmail.com',phone:'+265 881 888 999',avClass:'av-r',skills:[{name:'Photography',level:'Expert'},{name:'Video editing',level:'Intermediate'},{name:'Canva',level:'Beginner'}],quals:['Diploma in Media Studies'],edu:'Diploma',field:'Media Studies',bio:'Weddings, graduations, corporate events and product shoots. Drone available. 48hr delivery.',rate_mwk:75000},
+  {id:107,name:'Alinafe Chirwa',init:'AC',cat:'Repair',title:'Plumber & Pipe Fitter',loc:'Lilongwe',rating:4.6,reviews:11,jobs:45,wa:'265994223344',email:'alinafe.plumbing@gmail.com',phone:'+265 994 223 344',avClass:'av-b',skills:[{name:'Plumbing',level:'Expert'},{name:'General maintenance',level:'Expert'},{name:'Tiling',level:'Intermediate'}],quals:['Certificate in Plumbing','TEVETA Registered'],edu:'Certificate',field:'Plumbing & Pipe Fitting',bio:'Residential and commercial plumbing. Emergency callouts available. TEVETA certified.',rate_mwk:50000}
+];
+
+const SAMPLE_REVIEWS=[
+  {author:'Tendai M.',stars:5,text:'Outstanding work, delivered on time and completely professional. Will hire again.'},
+  {author:'Wongani K.',stars:5,text:'Great communication and quality that exceeded expectations. Highly recommended.'},
+  {author:'Beatrice N.',stars:4,text:'Good service overall. Took slightly longer than expected but results were worth it.'},
+  {author:'James C.',stars:5,text:'Very reliable and skilled. Showed up on time and completed everything in one visit.'}
+];
+
+/* ───────── STATE ───────── */
+let currentUser=null, authMode='register', regType='worker', regStep=1;
+let pendingSkills=[], pendingQuals=[];
+let allJobs=[...SAMPLE_JOBS], allWorkers=[...SAMPLE_WORKERS];
+let filteredJobs=[...allJobs], filteredWorkers=[...allWorkers];
+
+/* ───────── UTILS ───────── */
+const $=id=>document.getElementById(id);
+const fmtMwk=n=>'MWK '+Number(n).toLocaleString();
+const lcClass=l=>({Beg:'sl-beg',Int:'sl-int',Exp:'sl-exp'})[l.substring(0,3)]||'sl-beg';
+const lcShort=l=>({Beginner:'Beg',Intermediate:'Int',Expert:'Exp'})[l]||l;
+
+function toast(msg,isErr){
+  const t=$('toast');
+  t.textContent=msg;
+  t.className='toast'+(isErr?' err':'')+' show';
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const nl=$('nl-'+id);
+  if(nl) nl.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){currentUser?showPage('dash'):showPage('landing')}
+function handleOverlay(e){if(e.target.id==='overlay')closeModal()}
+function closeModal(){$('overlay').classList.remove('open')}
+function openModal(){$('overlay').classList.add('open');window.scrollTo(0,0)}
+
+/* ───────── THEME ───────── */
+function toggleTheme(){
+  const html=document.documentElement;
+  const next=html.getAttribute('data-theme')==='light'?'dark':'light';
+  html.setAttribute('data-theme',next);
+}
+
+/* ───────── ROLE-BASED NAV ───────── */
+function setupNav(){
+  if(!currentUser) return;
+  const links=$('nav-links');
+  links.classList.add('visible');
+  // Remove all nav links first
+  links.innerHTML='';
+  if(currentUser.type==='worker'){
+    // Workers: Browse Jobs + Dashboard only
+    links.innerHTML=`
+      <button class="nav-link" id="nl-browse" onclick="showPage('browse')">Browse Jobs</button>
+      <button class="nav-link" id="nl-dash"   onclick="showPage('dash')">Dashboard</button>`;
+  } else {
+    // Business: Find Workers + Dashboard only
+    links.innerHTML=`
+      <button class="nav-link" id="nl-workers" onclick="showPage('workers')">Find Workers</button>
+      <button class="nav-link" id="nl-dash"    onclick="showPage('dash')">Dashboard</button>`;
+  }
+  $('nav-right').innerHTML=`
+    <span class="nav-user">${currentUser.name}</span>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span class="theme-toggle-icon">🌙</span>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="logout()">Log out</button>`;
+}
+
+function logout(){
+  currentUser=null;
+  $('nav-links').innerHTML=`
+    <button class="nav-link" id="nl-browse"  onclick="showPage('browse')">Browse Jobs</button>
+    <button class="nav-link" id="nl-workers" onclick="showPage('workers')">Find Workers</button>
+    <button class="nav-link" id="nl-dash"    onclick="showPage('dash')">Dashboard</button>`;
+  $('nav-links').classList.remove('visible');
+  $('nav-right').innerHTML=`
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span class="theme-toggle-icon">🌙</span>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="showAuth('login')">Log in</button>
+    <button class="btn btn-primary btn-sm" onclick="showAuth('register')">Sign up</button>`;
+  showPage('landing');
+}
+
+/* ───────── AUTH ───────── */
+function showAuth(mode,type){
+  authMode=mode; if(type)regType=type;
+  regStep=1; pendingSkills=[]; pendingQuals=[];
+  showPage('auth'); renderAuth();
+}
+
+function renderAuth(){
+  const el=$('auth-inner');
+  if(authMode==='login'){
+    el.innerHTML=`
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Log in to your GigMalawi account</div>
+      <div class="fg"><label>Email or phone</label><input class="fi" id="li-em" placeholder="email@example.com or +265..."></div>
+      <div class="fg"><label>Password</label><input class="fi" id="li-pw" type="password" placeholder="Your password"></div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()" style="margin-top:.5rem">Log in</button>
+      <div style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:.75rem"><em>Demo: any email. Add "biz" to log in as a business.</em></div>
+      <div class="auth-switch">No account? <a onclick="showAuth('register')">Sign up free</a></div>`;
+  } else {
+    if(regStep===1) renderStep1();
+    else if(regStep===2) regType==='business'?renderBizStep2():renderWorkerStep2();
+    else renderStep3();
+  }
+}
+
+function renderStep1(){
+  const b=regType==='business';
+  $('auth-inner').innerHTML=`
+    <div class="auth-title">Create your account</div>
+    <div class="auth-sub">Choose your account type</div>
+    <div class="type-grid">
+      <div class="type-card ${!b?'sel':''}" onclick="setRegType('worker')">
+        <span class="ti">👷</span><span class="tl">Worker</span>
+        <span class="td">I'm looking for work or freelance gigs</span>
+      </div>
+      <div class="type-card ${b?'sel biz':''}" onclick="setRegType('business')">
+        <span class="ti">🏢</span><span class="tl">Business</span>
+        <span class="td">I want to post jobs and hire talent</span>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>${b?'Business name':'First name'} *</label>
+        <input class="fi ${b?'blue':''}" id="r-fn" placeholder="${b?'e.g. Sunrise Tech Ltd':'e.g. Chimwemwe'}"></div>
+      <div class="fg"><label>${b?'Contact person':'Last name'} *</label>
+        <input class="fi ${b?'blue':''}" id="r-ln" placeholder="${b?'e.g. John Banda':'e.g. Banda'}"></div>
+    </div>
+    <div class="fg"><label>Email *</label><input class="fi ${b?'blue':''}" id="r-em" type="email" placeholder="your@email.com"></div>
+    <div class="fg"><label>WhatsApp / Phone *</label><input class="fi ${b?'blue':''}" id="r-ph" type="tel" placeholder="+265 9xx xxx xxx"></div>
+    <div class="fg"><label>Password *</label><input class="fi ${b?'blue':''}" id="r-pw" type="password" placeholder="Min. 6 characters"></div>
+    <button class="btn ${b?'btn-blue':'btn-primary'} btn-full btn-lg" onclick="step1Next()" style="margin-top:.5rem">Continue →</button>
+    <div class="auth-switch">Have an account? <a onclick="showAuth('login')">Log in</a></div>`;
+}
+
+function setRegType(t){regType=t;renderStep1()}
+
+function step1Next(){
+  const fn=$('r-fn').value.trim(),ln=$('r-ln').value.trim(),
+        em=$('r-em').value.trim(),ph=$('r-ph').value.trim(),pw=$('r-pw').value;
+  if(!fn||!ln||!em||!ph||!pw){alert('Please fill in all fields.');return}
+  if(pw.length<6){alert('Password must be at least 6 characters.');return}
+  if(!em.includes('@')){alert('Please enter a valid email.');return}
+  window._reg={fname:fn,lname:ln,email:em,phone:ph,pass:pw,type:regType};
+  regStep=2;renderAuth();
+}
+
+function renderBizStep2(){
+  $('auth-inner').innerHTML=`
+    ${stepBar(2,true)}
+    <div class="auth-title">Business details</div>
+    <div class="auth-sub">Tell workers about your company</div>
+    <div class="fg"><label>Industry *</label>
+      <select class="fi blue" id="b-ind">
+        <option value="">Select industry</option>
+        <option>Technology</option><option>Construction</option><option>Healthcare</option>
+        <option>Education</option><option>Retail & Trade</option><option>Media & Design</option>
+        <option>Finance & Accounting</option><option>Hospitality & Tourism</option>
+        <option>Agriculture</option><option>Manufacturing</option><option>Other</option>
+      </select></div>
+    <div class="frow">
+      <div class="fg"><label>City *</label>
+        <select class="fi blue" id="b-loc">
+          <option value="">Select city</option>
+          <option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option>
+          <option>Zomba</option><option>Multiple cities</option>
+        </select></div>
+      <div class="fg"><label>Company size</label>
+        <select class="fi blue" id="b-sz">
+          <option>1–10 employees</option><option>11–50 employees</option>
+          <option>51–200 employees</option><option>200+ employees</option>
+        </select></div>
+    </div>
+    <div class="fg"><label>Company description *</label>
+      <textarea class="fi blue" id="b-desc" placeholder="What does your company do? What kind of roles do you usually hire for?"></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      <button class="btn btn-ghost" onclick="regStep=1;renderAuth()">← Back</button>
+      <button class="btn btn-blue btn-full btn-lg" onclick="bizStep2Next()">Continue →</button>
+    </div>`;
+}
+
+function bizStep2Next(){
+  const ind=$('b-ind').value,loc=$('b-loc').value,desc=$('b-desc').value.trim();
+  if(!ind||!loc||!desc){alert('Please fill in all fields.');return}
+  window._reg.industry=ind;window._reg.bizLoc=loc;window._reg.bizDesc=desc;window._reg.bizSize=$('b-sz').value;
+  regStep=3;renderAuth();
+}
+
+function renderWorkerStep2(){
+  const cats=Object.keys(SKILLS_BY_CAT);
+  $('auth-inner').innerHTML=`
+    ${stepBar(2,false)}
+    <div class="auth-title">Your skills</div>
+    <div class="auth-sub">Add what businesses can hire you for</div>
+    <div class="fg"><label>Primary category *</label>
+      <select class="fi" id="w-cat" onchange="updateSkillSel()">
+        <option value="">Select your main field</option>
+        ${cats.map(c=>`<option>${c}</option>`).join('')}
+      </select></div>
+    <div class="frow">
+      <div class="fg"><label>Location *</label>
+        <select class="fi" id="w-loc">
+          <option value="">Select city</option>
+          <option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option>
+          <option>Zomba</option><option>Remote / anywhere</option>
+        </select></div>
+      <div class="fg"><label>Professional title *</label>
+        <input class="fi" id="w-ttl" placeholder="e.g. Certified Electrician"></div>
+    </div>
+    <div class="fg"><label>Expected rate (MWK/month)</label>
+      <input class="fi" id="w-rate" type="number" placeholder="e.g. 80000"></div>
+    <div class="fg"><label>Bio / about you</label>
+      <textarea class="fi" id="w-bio" placeholder="Describe your experience and what you offer..."></textarea></div>
+    <div class="sec-label" style="margin-top:.25rem">Skills & proficiency</div>
+    <div class="add-row" style="margin-bottom:8px">
+      <select class="fi" id="sk-nm" style="flex:1"><option value="">Select a skill...</option></select>
+      <select class="fi" id="sk-lv" style="width:135px">
+        <option>Beginner</option><option>Intermediate</option><option>Expert</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="addSkill()">Add</button>
+    </div>
+    <div id="skills-list"></div>
+    <div style="display:flex;gap:8px;margin-top:.75rem">
+      <button class="btn btn-ghost" onclick="regStep=1;renderAuth()">← Back</button>
+      <button class="btn btn-primary btn-full btn-lg" onclick="workerStep2Next()">Continue →</button>
+    </div>`;
+  renderSkillList();
+}
+
+function updateSkillSel(){
+  const cat=$('w-cat').value,skills=SKILLS_BY_CAT[cat]||[];
+  $('sk-nm').innerHTML=`<option value="">Select a skill...</option>`+skills.map(s=>`<option>${s}</option>`).join('');
+}
+function addSkill(){
+  const name=$('sk-nm').value,level=$('sk-lv').value;
+  if(!name){alert('Please select a skill.');return}
+  if(pendingSkills.find(s=>s.name===name)){alert('Already added.');return}
+  pendingSkills.push({name,level});renderSkillList();
+}
+function renderSkillList(listId='skills-list'){
+  const el=$(listId);if(!el)return;
+  el.innerHTML=pendingSkills.map((s,i)=>`
+    <div class="skill-row">
+      <span class="skill-name">${s.name}</span>
+      <div class="lvl-btns">
+        <div class="lvl-btn ${s.level==='Beginner'?'beg':''}" onclick="setSL(${i},'Beginner','${listId}')" title="Beginner">B</div>
+        <div class="lvl-btn ${s.level==='Intermediate'?'int':''}" onclick="setSL(${i},'Intermediate','${listId}')" title="Intermediate">I</div>
+        <div class="lvl-btn ${s.level==='Expert'?'exp':''}" onclick="setSL(${i},'Expert','${listId}')" title="Expert">E</div>
+      </div>
+      <button class="skill-rm" onclick="rmSkill(${i},'${listId}')">×</button>
+    </div>`).join('');
+}
+function setSL(i,l,lid){pendingSkills[i].level=l;renderSkillList(lid)}
+function rmSkill(i,lid){pendingSkills.splice(i,1);renderSkillList(lid)}
+
+function workerStep2Next(){
+  const cat=$('w-cat').value,loc=$('w-loc').value,ttl=$('w-ttl').value.trim();
+  if(!cat||!loc||!ttl){alert('Please fill in category, location and title.');return}
+  if(pendingSkills.length===0){alert('Please add at least one skill.');return}
+  window._reg.cat=cat;window._reg.workerLoc=loc;window._reg.workerTitle=ttl;
+  window._reg.workerRate=$('w-rate').value;window._reg.bio=$('w-bio').value.trim();
+  window._reg.skills=[...pendingSkills];
+  regStep=3;renderAuth();
+}
+
+function renderStep3(){
+  const b=regType==='business',r=window._reg;
+  $('auth-inner').innerHTML=`
+    ${stepBar(3,b)}
+    <div class="auth-title">${b?'Review & create account':'Your qualifications'}</div>
+    <div class="auth-sub">${b?'Confirm your business details':'Add your education and certifications'}</div>
+    ${b?`
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1rem">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><div style="font-size:.72rem;color:var(--muted)">Business</div><div style="font-weight:600;font-size:.875rem">${r.fname}</div></div>
+          <div><div style="font-size:.72rem;color:var(--muted)">Contact</div><div style="font-weight:600;font-size:.875rem">${r.lname}</div></div>
+          <div><div style="font-size:.72rem;color:var(--muted)">Industry</div><div style="font-weight:600;font-size:.875rem">${r.industry||'—'}</div></div>
+          <div><div style="font-size:.72rem;color:var(--muted)">Location</div><div style="font-weight:600;font-size:.875rem">${r.bizLoc||'—'}</div></div>
+        </div>
+      </div>`:
+    `<div class="fg"><label>Highest qualification *</label>
+        <select class="fi" id="q-edu">
+          <option value="">Select...</option>
+          <option>MSCE</option><option>Certificate</option><option>Diploma</option>
+          <option>Bachelor's Degree</option><option>Master's Degree</option><option>PhD</option>
+          <option>No formal qualification</option>
+        </select></div>
+      <div class="fg"><label>Field of study / trade</label>
+        <input class="fi" id="q-fld" placeholder="e.g. Electrical Engineering, Graphic Design"></div>
+      <div class="sec-label">Certifications & achievements</div>
+      <div class="add-row" style="margin-bottom:8px">
+        <input class="fi" id="q-cert" placeholder="e.g. City & Guilds, CompTIA A+" style="flex:1">
+        <button class="btn btn-primary btn-sm" onclick="addQual()">Add</button>
+      </div>
+      <div id="quals-list" style="margin-bottom:.75rem"></div>`}
+    <div class="form-notice">
+      <strong>Platform fee:</strong> GigMalawi charges a 10% service fee on every completed job (paid by the business). Workers receive 100% of the agreed rate. Payment via Airtel Money, Mpamba, Standard Bank or National Bank.
+    </div>
+    <div style="display:flex;gap:8px;margin-top:1rem">
+      <button class="btn btn-ghost" onclick="regStep=2;renderAuth()">← Back</button>
+      <button class="btn ${b?'btn-blue':'btn-primary'} btn-full btn-lg" onclick="finishReg()">Create account</button>
+    </div>`;
+  renderQuals();
+}
+
+function addQual(){const v=$('q-cert').value.trim();if(!v)return;pendingQuals.push(v);$('q-cert').value='';renderQuals()}
+function removeQual(i){pendingQuals.splice(i,1);renderQuals()}
+function renderQuals(lid='quals-list'){const el=$(lid);if(!el)return;el.innerHTML=pendingQuals.map((q,i)=>`<span class="qual-chip">${q}<button onclick="removeQual(${i})">×</button></span>`).join('')}
+
+function finishReg(){
+  const r=window._reg;
+  if(r.type==='worker'){
+    const edu=$('q-edu')?$('q-edu').value:'';
+    if(!edu){alert('Please select your highest qualification.');return}
+    r.edu=edu;r.field=$('q-fld')?$('q-fld').value.trim():'';r.quals=[...pendingQuals];
+    currentUser={
+      type:'worker',name:r.fname+' '+r.lname,email:r.email,phone:r.phone,
+      wa:r.phone.replace(/\s+/g,'').replace('+',''),
+      cat:r.cat,loc:r.workerLoc,title:r.workerTitle,bio:r.bio,
+      skills:r.skills,quals:r.quals,edu:r.edu,field:r.field,rate_mwk:r.workerRate,
+      rating:0,reviews:0,jobs:0,
+      init:(r.fname[0]+(r.lname[0]||'')).toUpperCase(),avClass:'av-g'
+    };
+    allWorkers.unshift({...currentUser,id:Date.now()});
+    filteredWorkers=[...allWorkers];
+  } else {
+    currentUser={
+      type:'business',name:r.fname,contact:r.lname,email:r.email,phone:r.phone,
+      wa:r.phone.replace(/\s+/g,'').replace('+',''),
+      industry:r.industry,loc:r.bizLoc,size:r.bizSize,desc:r.bizDesc,
+      init:r.fname.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(),avClass:'av-b'
+    };
+  }
+  setupNav();renderDashboard();renderJobs(allJobs);renderWorkers(allWorkers);
+  showPage('dash');toast('Welcome to GigMalawi! Your account is ready.');
+}
+
+function doLogin(){
+  const em=$('li-em').value.trim();if(!em){alert('Please enter your email.');return}
+  const b=em.toLowerCase().includes('biz')||em.toLowerCase().includes('business');
+  if(b){
+    currentUser={type:'business',name:'Sunrise Tech Ltd',contact:'John Banda',email:em,
+      phone:'+265 991 000 001',wa:'265991000001',industry:'Technology',loc:'Blantyre',
+      size:'11–50 employees',desc:'Leading technology solutions company in Blantyre.',init:'ST',avClass:'av-b'};
+  } else {
+    currentUser={type:'worker',name:'Demo Worker',email:em,phone:'+265 882 000 002',wa:'265882000002',
+      cat:'Tech',loc:'Blantyre',title:'Web Developer',
+      bio:'Experienced full-stack developer with 3 years building websites for Malawian businesses.',
+      skills:[{name:'JavaScript',level:'Expert'},{name:'HTML & CSS',level:'Expert'},{name:'WordPress',level:'Intermediate'}],
+      quals:['BSc Computer Science'],edu:"Bachelor's Degree",field:'Computer Science',
+      rate_mwk:100000,rating:4.5,reviews:5,jobs:12,init:'DW',avClass:'av-b'};
+  }
+  setupNav();renderDashboard();renderJobs(allJobs);renderWorkers(allWorkers);
+  showPage('dash');toast('Welcome back!');
+}
+
+function stepBar(cur,b){
+  const bCls=b?'biz':'';
+  const dc=n=>n<cur?`done ${bCls}`:(n===cur?`active ${bCls}`:'');
+  const lc=n=>n<cur?`done ${bCls}`:'';
+  return`<div class="step-bar">
+    <div class="step-dot ${dc(1)}">1</div><div class="step-line ${lc(1)}"></div>
+    <div class="step-dot ${dc(2)}">2</div><div class="step-line ${lc(2)}"></div>
+    <div class="step-dot ${dc(3)}">3</div></div>`;
+}
+
+/* ───────── RENDER JOBS ───────── */
+function renderJobs(list){
+  const grid=$('jobs-grid');
+  $('job-count').textContent=list.length;
+  if(!list.length){grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><span class="empty-icon">🔍</span>No jobs match your search.</div>`;return}
+  grid.innerHTML=list.map(j=>`
+    <div class="job-card" onclick="openJobModal(${j.id})">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:.875rem">
+        <div class="av ${j.avClass}">${j.bizInit}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:.87rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${j.biz}</div>
+          <div style="font-size:.75rem;color:var(--muted)">${j.posted}</div>
+        </div>
+        <span class="pill pill-b">${j.type}</span>
+      </div>
+      <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;font-family:'Sora',sans-serif">${j.title}</h3>
+      <p style="font-size:.83rem;color:var(--muted);line-height:1.55;margin-bottom:.875rem;flex:1">${j.desc.substring(0,95)}...</p>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.875rem">
+        <span class="pill pill-gr">${j.cat}</span>
+        <span style="font-size:.75rem;color:var(--muted)">📍 ${j.loc}</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto">
+        <div>
+          <div class="price b">${fmtMwk(j.pay)}<small>/mo</small></div>
+          <div style="font-size:.73rem;color:var(--muted);margin-top:1px">${j.apps} applicants</div>
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="event.stopPropagation();openJobModal(${j.id})">View & Apply</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterJobs(){
+  const q=$('bq').value.toLowerCase(),c=$('bc').value,l=$('bl').value;
+  filteredJobs=allJobs.filter(j=>(!q||(j.title+j.desc+j.biz).toLowerCase().includes(q))&&(!c||j.cat===c)&&(!l||j.loc===l));
+  renderJobs(filteredJobs);
+}
+function sortJobs(v){
+  let s=[...filteredJobs];
+  if(v==='pay-high')s.sort((a,b)=>b.pay-a.pay);
+  else if(v==='pay-low')s.sort((a,b)=>a.pay-b.pay);
+  else if(v==='apps')s.sort((a,b)=>b.apps-a.apps);
+  renderJobs(s);
+}
+
+/* ───────── RENDER WORKERS ───────── */
+function renderWorkers(list){
+  const grid=$('workers-grid');
+  $('worker-count').textContent=list.length;
+  if(!list.length){grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><span class="empty-icon">🔍</span>No workers match your search.</div>`;return}
+  grid.innerHTML=list.map(w=>`
+    <div class="worker-card" onclick="openWorkerModal(${w.id})">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:.875rem">
+        <div class="av ${w.avClass}">${w.init}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:.9rem">${w.name}</div>
+          <div style="font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${w.title}</div>
+        </div>
+        ${w.rating?`<div class="stars">★ <span>${w.rating}(${w.reviews})</span></div>`:`<span class="pill pill-gr" style="font-size:.7rem">New</span>`}
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.75rem">
+        <span class="pill pill-g">${w.cat}</span>
+        <span style="font-size:.75rem;color:var(--muted)">📍 ${w.loc}</span>
+        <span style="font-size:.75rem;color:var(--muted)">${w.jobs} done</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem">
+        ${(w.skills||[]).slice(0,3).map(s=>`<span class="sk-badge">${s.name} <span class="${lcClass(s.level)}">${lcShort(s.level)}</span></span>`).join('')}
+        ${(w.skills||[]).length>3?`<span style="font-size:.73rem;color:var(--muted)">+${(w.skills||[]).length-3} more</span>`:''}
+      </div>
+      ${w.edu?`<div style="font-size:.75rem;color:var(--muted);margin-bottom:.75rem">${w.edu}${w.field?' · '+w.field:''}</div>`:''}
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+        <span class="price">${w.rate_mwk?fmtMwk(w.rate_mwk):'Negotiable'}<small>/mo</small></span>
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openWorkerModal(${w.id})">View profile</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterWorkers(){
+  const q=$('wq').value.toLowerCase(),c=$('wc').value,l=$('wl').value;
+  filteredWorkers=allWorkers.filter(w=>{
+    const txt=(w.name+w.title+(w.skills||[]).map(s=>s.name).join(' ')).toLowerCase();
+    return(!q||txt.includes(q))&&(!c||w.cat===c)&&(!l||w.loc===l);
+  });
+  renderWorkers(filteredWorkers);
+}
+function sortWorkers(v){
+  let s=[...filteredWorkers];
+  if(v==='rating')s.sort((a,b)=>(b.rating||0)-(a.rating||0));
+  else if(v==='jobs')s.sort((a,b)=>(b.jobs||0)-(a.jobs||0));
+  else if(v==='rate-low')s.sort((a,b)=>(a.rate_mwk||999999)-(b.rate_mwk||999999));
+  renderWorkers(s);
+}
+
+/* ───────── CONTACT OPTIONS HTML ───────── */
+function contactOptions(wa,phone,email,name,context){
+  return`
+    <div class="sec-label">Contact options</div>
+    <div class="contact-options">
+      <a class="contact-opt phone" href="tel:${phone}" onclick="closeModal()">
+        <span class="co-icon">📞</span>Phone Call<span style="font-size:.7rem;opacity:.7">${phone}</span>
+      </a>
+      <div class="contact-opt wa" onclick="openWA('${wa}','${context}')">
+        <span class="co-icon">${waIconSvg()}</span>WhatsApp<span style="font-size:.7rem;opacity:.8">${phone}</span>
+      </div>
+      <a class="contact-opt email" href="mailto:${email}?subject=GigMalawi Enquiry&body=Hi ${encodeURIComponent(name)}, I found your ${context.includes('job')?'job listing':'profile'} on GigMalawi." onclick="closeModal()">
+        <span class="co-icon">✉️</span>Email<span style="font-size:.7rem;opacity:.7">${email||'Send email'}</span>
+      </a>
+    </div>`;
+}
+
+/* ───────── JOB MODAL ───────── */
+function openJobModal(id){
+  const j=allJobs.find(x=>x.id===id);if(!j)return;
+  $('modal-head').innerHTML=`
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="av ${j.avClass}" style="width:50px;height:50px">${j.bizInit}</div>
+      <div><div style="font-weight:700;font-size:1rem;font-family:'Sora',sans-serif">${j.title}</div>
+        <div style="font-size:.83rem;color:var(--muted)">${j.biz}</div></div>
+    </div>
+    <button class="close-x" onclick="closeModal()">✕</button>`;
+  $('modal-body').innerHTML=`
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin:.75rem 0">
+      <span class="pill pill-b">${j.cat}</span>
+      <span class="pill pill-gr">${j.type}</span>
+      <span style="font-size:.79rem;color:var(--muted)">📍 ${j.loc}</span>
+      <span style="font-size:.79rem;color:var(--muted)">Posted ${j.posted}</span>
+    </div>
+    <p style="font-size:.875rem;color:var(--muted);line-height:1.65">${j.desc}</p>
+    <hr class="divider">
+    <div class="info-grid">
+      <div class="istat"><strong style="color:var(--blue)">${fmtMwk(j.pay)}</strong><small>Monthly pay</small></div>
+      <div class="istat"><strong>${j.apps}</strong><small>Applicants</small></div>
+      <div class="istat"><strong>${j.type}</strong><small>Job type</small></div>
+    </div>
+    <div class="form-notice" style="margin-top:.75rem">
+      <strong>Platform fee notice:</strong> Upon successful hire, a 10% GigMalawi fee (MWK ${Math.round(j.pay*0.1).toLocaleString()}) applies to the business. Workers receive the full MWK ${Number(j.pay).toLocaleString()}.
+    </div>
+    ${contactOptions(j.bizWa||'',j.bizPhone||'',j.bizEmail||'',j.biz,`job listing for ${j.title}`)}`;
+  openModal();
+}
+
+/* ───────── WORKER MODAL ───────── */
+function openWorkerModal(id){
+  const w=allWorkers.find(x=>x.id===id);if(!w)return;
+  $('modal-head').innerHTML=`
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div class="av ${w.avClass}" style="width:54px;height:54px;font-size:1.05rem">${w.init}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:1.05rem;font-family:'Sora',sans-serif">${w.name}</div>
+        <div style="font-size:.83rem;color:var(--muted);margin-top:2px">${w.title}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+          <span class="pill pill-g">${w.cat}</span>
+          <span style="font-size:.77rem;color:var(--muted)">📍 ${w.loc}</span>
+          ${w.rating?`<div class="stars" style="font-size:.79rem">★ <span>${w.rating} (${w.reviews})</span></div>`:''}
+        </div>
+      </div>
+    </div>
+    <button class="close-x" onclick="closeModal()">✕</button>`;
+  $('modal-body').innerHTML=`
+    ${w.bio?`<p style="font-size:.875rem;color:var(--muted);line-height:1.65;margin-bottom:.75rem">${w.bio}</p><hr class="divider">`:''}
+    <div class="info-grid">
+      <div class="istat"><strong>${w.rating?w.rating+'★':'New'}</strong><small>${w.reviews||0} reviews</small></div>
+      <div class="istat"><strong>${w.jobs||0}</strong><small>Jobs done</small></div>
+      <div class="istat"><strong>${w.rate_mwk?fmtMwk(w.rate_mwk):'Neg.'}</strong><small>Expected rate</small></div>
+    </div>
+    <div class="sec-label">Skills</div>
+    ${(w.skills||[]).map(s=>`
+      <div class="skill-detail-row">
+        <span style="flex:1;font-size:.85rem;font-weight:500">${s.name}</span>
+        <span class="${lcClass(s.level)}">${s.level}</span>
+      </div>`).join('')}
+    ${(w.edu||(w.quals||[]).length)?`
+      <div class="sec-label">Qualifications</div>
+      ${w.edu?`<div style="font-size:.83rem;font-weight:600;margin-bottom:.4rem">${w.edu}${w.field?' — '+w.field:''}</div>`:''}
+      <div style="display:flex;flex-wrap:wrap;gap:5px">${(w.quals||[]).map(q=>`<span class="qual-chip">${q}</span>`).join('')}</div>`:''}
+    ${w.reviews>0?`
+      <div class="sec-label">Recent reviews</div>
+      ${SAMPLE_REVIEWS.slice(0,2).map(r=>`
+        <div class="review-item">
+          <div class="review-top"><span class="review-author">${r.author}</span><span style="color:#F59E0B">${'★'.repeat(r.stars)}</span></div>
+          <p class="review-text">${r.text}</p>
+        </div>`).join('')}`:''}
+    ${contactOptions(w.wa||'',w.phone||'',w.email||'',w.name,`viewing your worker profile on GigMalawi`)}
+    <button class="btn btn-outline btn-full" style="margin-top:.75rem" onclick="leaveReview(${w.id})">Leave a review</button>`;
+  openModal();
+}
+
+function leaveReview(wid){
+  const stars=prompt('Rate this worker 1–5 (enter a number):');
+  if(!stars||isNaN(stars)||stars<1||stars>5)return;
+  const text=prompt('Write a short review:');
+  if(!text||!text.trim())return;
+  const w=allWorkers.find(x=>x.id===wid);
+  if(w){
+    const old=(w.rating||0)*(w.reviews||0);
+    w.reviews=(w.reviews||0)+1;
+    w.rating=Math.round(((old+parseInt(stars))/w.reviews)*10)/10;
+    SAMPLE_REVIEWS.unshift({author:currentUser?currentUser.name:'Anonymous',stars:parseInt(stars),text:text.trim()});
+    renderWorkers(allWorkers);closeModal();toast('Review submitted!');
+  }
+}
+
+/* ───────── DASHBOARD ───────── */
+function renderDashboard(){
+  const d=$('page-dash');
+  if(!currentUser){d.innerHTML='';return}
+  currentUser.type==='business'?renderBizDash(d):renderWorkerDash(d);
+}
+
+function renderBizDash(d){
+  const myJobs=allJobs.filter(j=>j.biz===currentUser.name);
+  const totalApps=myJobs.reduce((a,j)=>a+(j.apps||0),0);
+  d.innerHTML=`
+    <div class="dash-banner">
+      <div class="dash-av av-b">${currentUser.init}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+          <div>
+            <h2 style="font-size:1.2rem;font-weight:700;font-family:'Sora',sans-serif">${currentUser.name}</h2>
+            <div style="font-size:.875rem;color:var(--muted);margin-top:2px">${currentUser.industry} · ${currentUser.loc} · ${currentUser.size||''}</div>
+            ${currentUser.desc?`<div style="font-size:.83rem;color:var(--muted);max-width:480px;margin-top:.35rem">${currentUser.desc}</div>`:''}
+          </div>
+          <button class="btn btn-blue" onclick="openPostJobModal()">+ Post a job</button>
+        </div>
+        <div style="margin-top:.75rem"><span class="pill pill-b">Business account</span></div>
+      </div>
+    </div>
+    <div class="dash-stats">
+      <div class="dstat"><strong>${myJobs.length}</strong><small>Jobs posted</small></div>
+      <div class="dstat"><strong>${totalApps}</strong><small>Total applicants</small></div>
+      <div class="dstat"><strong>${allWorkers.length}</strong><small>Workers available</small></div>
+      <div class="dstat"><strong style="color:var(--blue)">${currentUser.loc}</strong><small>Your location</small></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem">
+      <h3 style="font-size:1rem;font-weight:700;font-family:'Sora',sans-serif">Your job listings</h3>
+      <button class="btn btn-outline-blue btn-sm" onclick="showPage('workers')">Browse workers →</button>
+    </div>
+    ${myJobs.length===0
+      ?`<div class="empty-state"><span class="empty-icon">📋</span>No jobs posted yet.<br><button class="btn btn-blue btn-lg" onclick="openPostJobModal()" style="margin-top:1rem">Post a job now</button></div>`
+      :myJobs.map(j=>`
+        <div class="job-row" onclick="openJobModal(${j.id})">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:.9rem">${j.title}</div>
+            <div style="font-size:.77rem;color:var(--muted);margin-top:2px">${j.cat} · ${j.loc} · ${j.type} · ${j.posted}</div>
+          </div>
+          <span class="sb sb-open">Open</span>
+          <div style="text-align:right;min-width:90px">
+            <div style="font-weight:700;font-size:.9rem;color:var(--blue)">${fmtMwk(j.pay)}</div>
+            <div style="font-size:.73rem;color:var(--muted)">${j.apps} applicants</div>
+          </div>
+        </div>`).join('')}`;
+}
+
+function renderWorkerDash(d){
+  const u=currentUser;
+  d.innerHTML=`
+    <div class="dash-banner">
+      <div class="dash-av av-g">${u.init}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+          <div>
+            <h2 style="font-size:1.2rem;font-weight:700;font-family:'Sora',sans-serif">${u.name}</h2>
+            <div style="font-size:.875rem;color:var(--muted);margin-top:2px">${u.title} · ${u.loc}</div>
+            ${u.bio?`<div style="font-size:.83rem;color:var(--muted);max-width:480px;margin-top:.35rem">${u.bio}</div>`:''}
+          </div>
+          <button class="btn btn-primary" onclick="showPage('browse')">Browse jobs →</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.75rem">
+          <span class="pill pill-g">Worker</span>
+          <span class="pill pill-gr">${u.cat}</span>
+          ${u.edu?`<span class="pill pill-gr">${u.edu}</span>`:''}
+          ${u.rating?`<span class="pill pill-a">★ ${u.rating}</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="dash-stats">
+      <div class="dstat"><strong>${u.jobs||0}</strong><small>Jobs done</small></div>
+      <div class="dstat"><strong>${u.rating||'—'}</strong><small>Rating</small></div>
+      <div class="dstat"><strong>${(u.skills||[]).length}</strong><small>Skills</small></div>
+      <div class="dstat"><strong>${u.rate_mwk?fmtMwk(u.rate_mwk):'—'}</strong><small>Expected rate</small></div>
+    </div>
+    <div class="profile-tabs">
+      <button class="ptab active" onclick="switchTab('skills',this)">Skills</button>
+      <button class="ptab" onclick="switchTab('quals',this)">Qualifications</button>
+      <button class="ptab" onclick="switchTab('edit',this)">Edit Profile</button>
+      <button class="ptab" onclick="switchTab('contact',this)">Contact Info</button>
+    </div>
+    <div class="tab-pane active" id="tp-skills">
+      ${(u.skills||[]).length===0
+        ?`<div class="empty-state"><span class="empty-icon">🛠</span>No skills added yet.</div>`
+        :`<div style="max-width:540px">${(u.skills||[]).map(s=>`
+            <div class="skill-detail-row">
+              <span style="flex:1;font-size:.875rem;font-weight:500">${s.name}</span>
+              <span class="${lcClass(s.level)}">${s.level}</span>
+            </div>`).join('')}</div>`}
+    </div>
+    <div class="tab-pane" id="tp-quals">
+      <div style="max-width:540px">
+        ${u.edu?`<div style="font-weight:700;font-size:.95rem;margin-bottom:.5rem">${u.edu}${u.field?' — '+u.field:''}</div>`:''}
+        ${(u.quals||[]).length
+          ?`<div style="display:flex;flex-wrap:wrap;gap:6px">${u.quals.map(q=>`<span class="qual-chip">${q}</span>`).join('')}</div>`
+          :`<div style="color:var(--muted);font-size:.875rem">No certifications added yet. Click <strong>Edit Profile</strong> to add them.</div>`}
+      </div>
+    </div>
+    <div class="tab-pane" id="tp-edit">${buildEditForm()}</div>
+    <div class="tab-pane" id="tp-contact">
+      <div class="edit-card" style="max-width:420px">
+        <h3>Contact Details</h3>
+        <div class="fg"><label>Phone / WhatsApp</label><input class="fi" id="ec-phone" value="${u.phone||''}"></div>
+        <div class="fg"><label>Email</label><input class="fi" id="ec-email" value="${u.email||''}"></div>
+        <div class="fg"><label>Location</label>
+          <select class="fi" id="ec-loc">
+            <option ${u.loc==='Lilongwe'?'selected':''}>Lilongwe</option>
+            <option ${u.loc==='Blantyre'?'selected':''}>Blantyre</option>
+            <option ${u.loc==='Mzuzu'?'selected':''}>Mzuzu</option>
+            <option ${u.loc==='Zomba'?'selected':''}>Zomba</option>
+            <option ${u.loc==='Remote / anywhere'?'selected':''}>Remote / anywhere</option>
+          </select></div>
+        <button class="btn btn-primary btn-sm" onclick="saveContact()">Save changes</button>
+      </div>
+    </div>`;
+}
+
+function buildEditForm(){
+  const u=currentUser;
+  // Load current skills into pendingSkills for the edit form
+  pendingSkills=[...(u.skills||[]).map(s=>({...s}))];
+  pendingQuals=[...(u.quals||[])];
+  const cats=Object.keys(SKILLS_BY_CAT);
+  return`
+    <div class="edit-card">
+      <h3>✏️ Basic Information</h3>
+      <div class="frow">
+        <div class="fg"><label>Professional title</label><input class="fi" id="ep-ttl" value="${u.title||''}"></div>
+        <div class="fg"><label>Expected rate (MWK/mo)</label><input class="fi" id="ep-rate" type="number" value="${u.rate_mwk||''}"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Primary category</label>
+          <select class="fi" id="ep-cat">
+            ${cats.map(c=>`<option ${u.cat===c?'selected':''}>${c}</option>`).join('')}
+          </select></div>
+        <div class="fg"><label>Location</label>
+          <select class="fi" id="ep-loc">
+            <option ${u.loc==='Lilongwe'?'selected':''}>Lilongwe</option>
+            <option ${u.loc==='Blantyre'?'selected':''}>Blantyre</option>
+            <option ${u.loc==='Mzuzu'?'selected':''}>Mzuzu</option>
+            <option ${u.loc==='Zomba'?'selected':''}>Zomba</option>
+            <option ${u.loc==='Remote / anywhere'?'selected':''}>Remote / anywhere</option>
+          </select></div>
+      </div>
+      <div class="fg"><label>Bio</label><textarea class="fi" id="ep-bio">${u.bio||''}</textarea></div>
+      <button class="btn btn-primary btn-sm" onclick="saveBasicInfo()">Save basic info</button>
+    </div>
+    <div class="edit-card">
+      <h3>🛠 Skills & Proficiency</h3>
+      <div class="add-row" style="margin-bottom:8px">
+        <select class="fi" id="ep-sk-nm" style="flex:1">
+          <option value="">Select a skill...</option>
+          ${(SKILLS_BY_CAT[u.cat]||[]).map(s=>`<option>${s}</option>`).join('')}
+        </select>
+        <select class="fi" id="ep-sk-lv" style="width:135px">
+          <option>Beginner</option><option>Intermediate</option><option>Expert</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="addEditSkill()">Add</button>
+      </div>
+      <div id="edit-skills-list"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveSkills()" style="margin-top:.5rem">Save skills</button>
+    </div>
+    <div class="edit-card">
+      <h3>🎓 Qualifications</h3>
+      <div class="frow" style="margin-bottom:1rem">
+        <div class="fg"><label>Highest qualification</label>
+          <select class="fi" id="ep-edu">
+            <option value="">Select...</option>
+            <option ${u.edu==='MSCE'?'selected':''}>MSCE</option>
+            <option ${u.edu==='Certificate'?'selected':''}>Certificate</option>
+            <option ${u.edu==='Diploma'?'selected':''}>Diploma</option>
+            <option ${u.edu==="Bachelor's Degree"?'selected':''}>Bachelor's Degree</option>
+            <option ${u.edu==="Master's Degree"?'selected':''}>Master's Degree</option>
+            <option ${u.edu==='PhD'?'selected':''}>PhD</option>
+            <option ${u.edu==='No formal qualification'?'selected':''}>No formal qualification</option>
+          </select></div>
+        <div class="fg"><label>Field of study</label>
+          <input class="fi" id="ep-fld" value="${u.field||''}" placeholder="e.g. Computer Science"></div>
+      </div>
+      <div class="sec-label">Certifications</div>
+      <div class="add-row" style="margin-bottom:8px">
+        <input class="fi" id="ep-cert" placeholder="e.g. CompTIA A+, City & Guilds" style="flex:1">
+        <button class="btn btn-primary btn-sm" onclick="addEditQual()">Add</button>
+      </div>
+      <div id="edit-quals-list" style="margin-bottom:.75rem"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveQuals()">Save qualifications</button>
+    </div>`;
+}
+
+function addEditSkill(){
+  const name=$('ep-sk-nm').value,level=$('ep-sk-lv').value;
+  if(!name){alert('Please select a skill.');return}
+  if(pendingSkills.find(s=>s.name===name)){alert('Already added.');return}
+  pendingSkills.push({name,level});
+  renderEditSkills();
+}
+function renderEditSkills(){
+  const el=$('edit-skills-list');if(!el)return;
+  el.innerHTML=pendingSkills.map((s,i)=>`
+    <div class="skill-row">
+      <span class="skill-name">${s.name}</span>
+      <div class="lvl-btns">
+        <div class="lvl-btn ${s.level==='Beginner'?'beg':''}" onclick="setESL(${i},'Beginner')" title="Beginner">B</div>
+        <div class="lvl-btn ${s.level==='Intermediate'?'int':''}" onclick="setESL(${i},'Intermediate')" title="Intermediate">I</div>
+        <div class="lvl-btn ${s.level==='Expert'?'exp':''}" onclick="setESL(${i},'Expert')" title="Expert">E</div>
+      </div>
+      <button class="skill-rm" onclick="rmEditSkill(${i})">×</button>
+    </div>`).join('');
+}
+function setESL(i,l){pendingSkills[i].level=l;renderEditSkills()}
+function rmEditSkill(i){pendingSkills.splice(i,1);renderEditSkills()}
+
+function addEditQual(){
+  const v=$('ep-cert').value.trim();if(!v)return;
+  pendingQuals.push(v);$('ep-cert').value='';renderEditQuals();
+}
+function removeEditQual(i){pendingQuals.splice(i,1);renderEditQuals()}
+function renderEditQuals(){
+  const el=$('edit-quals-list');if(!el)return;
+  el.innerHTML=pendingQuals.map((q,i)=>`<span class="qual-chip">${q}<button onclick="removeEditQual(${i})">×</button></span>`).join('');
+}
+
+function saveBasicInfo(){
+  currentUser.title=$('ep-ttl').value.trim()||currentUser.title;
+  currentUser.rate_mwk=parseInt($('ep-rate').value)||currentUser.rate_mwk;
+  currentUser.cat=$('ep-cat').value||currentUser.cat;
+  currentUser.loc=$('ep-loc').value||currentUser.loc;
+  currentUser.bio=$('ep-bio').value.trim()||currentUser.bio;
+  // update in allWorkers too
+  const w=allWorkers.find(x=>x.email===currentUser.email);
+  if(w)Object.assign(w,{title:currentUser.title,rate_mwk:currentUser.rate_mwk,cat:currentUser.cat,loc:currentUser.loc,bio:currentUser.bio});
+  renderWorkers(allWorkers);toast('Basic info saved!');
+}
+
+function saveSkills(){
+  if(pendingSkills.length===0){alert('Add at least one skill.');return}
+  currentUser.skills=[...pendingSkills];
+  const w=allWorkers.find(x=>x.email===currentUser.email);
+  if(w)w.skills=[...pendingSkills];
+  renderWorkers(allWorkers);toast('Skills saved!');
+}
+
+function saveQuals(){
+  currentUser.edu=$('ep-edu').value||currentUser.edu;
+  currentUser.field=$('ep-fld').value.trim()||currentUser.field;
+  currentUser.quals=[...pendingQuals];
+  const w=allWorkers.find(x=>x.email===currentUser.email);
+  if(w)Object.assign(w,{edu:currentUser.edu,field:currentUser.field,quals:[...pendingQuals]});
+  renderWorkers(allWorkers);toast('Qualifications saved!');
+}
+
+function saveContact(){
+  currentUser.phone=$('ec-phone').value.trim()||currentUser.phone;
+  currentUser.email=$('ec-email').value.trim()||currentUser.email;
+  currentUser.loc=$('ec-loc').value||currentUser.loc;
+  currentUser.wa=currentUser.phone.replace(/\s+/g,'').replace('+','');
+  const w=allWorkers.find(x=>x.init===currentUser.init);
+  if(w)Object.assign(w,{phone:currentUser.phone,email:currentUser.email,loc:currentUser.loc,wa:currentUser.wa});
+  toast('Contact info saved!');
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  $('tp-'+id).classList.add('active');
+  btn.classList.add('active');
+  // Populate edit lists when switching to edit tab
+  if(id==='edit'){
+    renderEditSkills();
+    renderEditQuals();
+  }
+}
+
+/* ───────── POST JOB MODAL ───────── */
+function openPostJobModal(){
+  $('modal-head').innerHTML=`
+    <div style="font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700">Post a new job</div>
+    <button class="close-x" onclick="closeModal()">✕</button>`;
+  $('modal-body').innerHTML=`
+    <div class="fg"><label>Job title *</label><input class="fi blue" id="pj-t" placeholder="e.g. Graphic Designer, Delivery Driver"></div>
+    <div class="frow">
+      <div class="fg"><label>Category *</label>
+        <select class="fi blue" id="pj-c">
+          <option value="">Select category</option>
+          <option>Tech</option><option>Design</option><option>Repair</option>
+          <option>Cleaning</option><option>Transport</option><option>Teaching</option><option>Business</option>
+        </select></div>
+      <div class="fg"><label>Type *</label>
+        <select class="fi blue" id="pj-ty">
+          <option>Full-time</option><option>Part-time</option><option>Contract</option><option>Once-off</option>
+        </select></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Location *</label>
+        <select class="fi blue" id="pj-l">
+          <option value="">Select location</option>
+          <option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option>
+          <option>Zomba</option><option>Mangochi</option><option>Remote</option>
+        </select></div>
+      <div class="fg"><label>Monthly pay (MWK) *</label>
+        <input class="fi blue" id="pj-p" type="number" placeholder="e.g. 120000"></div>
+    </div>
+    <div class="fg"><label>Job description *</label>
+      <textarea class="fi blue" id="pj-d" placeholder="Describe the role, requirements and qualifications needed..."></textarea></div>
+    <div class="form-notice">
+      <strong>Platform fee:</strong> A 10% GigMalawi fee applies per completed hire, payable via Airtel Money, Mpamba, Standard Bank or National Bank.
+    </div>
+    <button class="btn btn-blue btn-full btn-lg" onclick="submitJob()" style="margin-top:1rem">Publish job listing</button>`;
+  openModal();
+}
+
+function submitJob(){
+  const t=$('pj-t').value.trim(),c=$('pj-c').value,l=$('pj-l').value,p=$('pj-p').value,d=$('pj-d').value.trim();
+  if(!t||!c||!l||!p||!d){alert('Please fill in all required fields.');return}
+  const j={
+    id:Date.now(),biz:currentUser.name,bizInit:currentUser.init,
+    bizWa:currentUser.wa||'',bizEmail:currentUser.email||'',bizPhone:currentUser.phone||'',
+    cat:c,title:t,desc:d,loc:l,pay:parseInt(p),
+    type:$('pj-ty').value,posted:'Just now',apps:0,avClass:currentUser.avClass
+  };
+  allJobs.unshift(j);filteredJobs=[...allJobs];
+  closeModal();renderDashboard();renderJobs(allJobs);
+  toast('Job posted! Workers can now find it.');
+}
+
+/* ───────── HELPERS ───────── */
+function waIconSvg(){
+  return`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
+}
+
+function openWA(number,context){
+  const clean=(number||'').replace(/\s+/g,'').replace('+','');
+  if(!clean){alert('WhatsApp number not available.');return}
+  window.open(`https://wa.me/${clean}?text=${encodeURIComponent('Hi, I found you on GigMalawi. I am contacting you regarding: '+context)}','_blank`);
+}
+
+/* ───────── INIT ───────── */
+renderJobs(allJobs);
+renderWorkers(allWorkers);
+</script>
+</body>
+</html>
