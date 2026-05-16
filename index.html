@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="GigMalawi - Local freelancers for plumbers, electricians, designers & more in Lilongwe, Blantyre, Mzuzu">
+    <title>GigMalawi - Quick Gigs, Fast Money</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>MW Hustle</h1>
+            <p class="tagline">Quick Reliable Help</p>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav>
+        <div class="container">
+            <button class="nav-btn active" data-tab="browse">Browse Jobs</button>
+            <button class="nav-btn" data-tab="post">Post a Job</button>
+            <button class="nav-btn" data-tab="howitworks">How It Works</button>
+        </div>
+    </nav>
+
+    <!-- Browse Gigs Tab -->
+    <main id="browse-tab" class="tab-content active">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="Search gigs... e.g., plumber, designer">
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="repair">Repair & Installation</option>
+                    <option value="design">Design & Creative</option>
+                    <option value="writing">Writing & Translation</option>
+                    <option value="tutoring">Tutoring & Teaching</option>
+                    <option value="tech">Tech & Programming</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="location-filter">
+                    <option value="all">All Locations</option>
+                    <option value="lilongwe">Lilongwe</option>
+                    <option value="blantyre">Blantyre</option>
+                    <option value="mzuzu">Mzuzu</option>
+                    <option value="zomba">Zomba</option>
+                </select>
+            </div>
+
+            <!-- Gigs Grid -->
+            <div id="gigs-container" class="gigs-grid">
+                <!-- Gigs will be loaded here via JavaScript -->
+                <div class="loading">Loading gigs...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post a Job Tab -->
+    <main id="post-tab" class="tab-content">
+        <div class="container">
+            <div class="form-card">
+                <h2>Post a Job</h2>
+                <p>Describe what you need. Gig workers will contact you.</p>
+                
+                <form id="job-form">
+                    <div class="form-group">
+                        <label for="job-title">Job Title *</label>
+                        <input type="text" id="job-title" required placeholder="e.g., Need plumber for leaking pipe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-category">Category *</label>
+                        <select id="job-category" required>
+                            <option value="">Select category</option>
+                            <option value="repair">🔧 Repair & Installation</option>
+                            <option value="design">🎨 Design & Creative</option>
+                            <option value="writing">✍️ Writing & Translation</option>
+                            <option value="tutoring">📚 Tutoring & Teaching</option>
+                            <option value="tech">💻 Tech & Programming</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-description">Description *</label>
+                        <textarea id="job-description" rows="4" required placeholder="Describe the job in detail..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-budget">Budget (MWK) *</label>
+                        <input type="number" id="job-budget" required placeholder="e.g., 15000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-location">Location *</label>
+                        <select id="job-location" required>
+                            <option value="">Select city</option>
+                            <option value="lilongwe">Lilongwe</option>
+                            <option value="blantyre">Blantyre</option>
+                            <option value="mzuzu">Mzuzu</option>
+                            <option value="zomba">Zomba</option>
+                            <option value="other">Other (specify in description)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-phone">Your Phone Number (Airtel/TNM) *</label>
+                        <input type="tel" id="customer-phone" required placeholder="e.g., 0999123456">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Post Job (Free)</button>
+                </form>
+                <p class="form-note">⚠️ We'll verify your number before listing. Jobs expire after 7 days.</p>
+            </div>
+
+            <!-- Recent Jobs Posted -->
+            <div class="recent-jobs">
+                <h3>Recent Jobs Posted</h3>
+                <div id="recent-jobs-list">
+                    <p>No jobs posted yet. Be the first!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- How It Works Tab -->
+    <main id="howitworks-tab" class="tab-content">
+        <div class="container">
+            <div class="info-card">
+                <h2>How GigMalawi Works</h2>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>For Customers</h3>
+                        <p>Browse gigs or post a job. Get quotes from local freelancers.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>For Gig Workers</h3>
+                        <p>List your service for free. Customers contact you directly.</p>
+                        <button id="become-worker-btn" class="btn-secondary">List Your Gig →</button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Payment & Safety</h3>
+                        <p>💰 Pay cash or mobile money after work is done.<br>
+                        ⭐ Rate each other to build trust.<br>
+                        📞 We mediate disputes if needed.</p>
+                    </div>
+                </div>
+
+                <div class="commission-box">
+                    <h3>Our Commission</h3>
+                    <p>We charge <strong>10%</strong> only when you successfully complete a job through our platform.<br>
+                    First 5 gigs are <strong>FREE</strong> for workers!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 GigMalawi | 📞 Support: +265 888 123 456 | 📧 hello@gigmalawi.com</p>
+            <p class="footer-note">Connecting Malawians to opportunities</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Listing Gig -->
+    <div id="gig-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>List Your Gig</h2>
+            <form id="gig-form">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="worker-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="worker-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Gig Title *</label>
+                    <input type="text" id="gig-title" required placeholder="e.g., Professional Plumber">
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="gig-category" required>
+                        <option value="repair">🔧 Repair & Installation</option>
+                        <option value="design">🎨 Design & Creative</option>
+                        <option value="writing">✍️ Writing & Translation</option>
+                        <option value="tutoring">📚 Tutoring & Teaching</option>
+                        <option value="tech">💻 Tech & Programming</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="gig-description" rows="3" required placeholder="Describe your service..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price (MWK) *</label>
+                    <input type="number" id="gig-price" required placeholder="e.g., 25000">
+                </div>
+                <div class="form-group">
+                    <label>Location *</label>
+                    <select id="gig-location" required>
+                        <option value="lilongwe">Lilongwe</option>
+                        <option value="blantyre">Blantyre</option>
+                        <option value="mzuzu">Mzuzu</option>
+                        <option value="zomba">Zomba</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">List My Gig (Free)</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js.js"></script>
+</body>
+</html>
